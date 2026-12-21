@@ -1,9 +1,12 @@
+import { useServerDocumentContext } from "expo-router/html";
 import type { ReactNode } from "react";
 
 /** Documento web do Expo Router com metadados necessários para instalar no Safari. */
 export default function RootHTML({ children }: { children: ReactNode }) {
+  const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } = useServerDocumentContext();
+
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -18,9 +21,11 @@ export default function RootHTML({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/png" href="./pwa-favicon.png" />
         <link rel="apple-touch-icon" href="./pwa-icon.png" />
         <title>Treino Yuri</title>
+        {headNodes}
       </head>
-      <body style={{ margin: 0, backgroundColor: "#EFE9DF" }}>
+      <body {...bodyAttributes} style={{ margin: 0, backgroundColor: "#EFE9DF" }}>
         {children}
+        {bodyNodes}
       </body>
     </html>
   );
