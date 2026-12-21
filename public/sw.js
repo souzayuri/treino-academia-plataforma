@@ -1,4 +1,4 @@
-const CACHE_NAME = "treino-yuri-v1";
+const CACHE_NAME = "treino-yuri-v2";
 const APP_SHELL = [
   "./",
   "./manifest.json",

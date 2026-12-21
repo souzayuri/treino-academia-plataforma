@@ -1,4 +1,4 @@
-import { useServerDocumentContext } from "expo-router/html";
+import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html";
 import type { ReactNode } from "react";
 
 /** Documento web do Expo Router com metadados necessários para instalar no Safari. */
@@ -21,6 +21,7 @@ export default function RootHTML({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/png" href="./pwa-favicon.png" />
         <link rel="apple-touch-icon" href="./pwa-icon.png" />
         <title>Treino Yuri</title>
+        <ScrollViewStyleReset />
         {headNodes}
       </head>
       <body {...bodyAttributes} style={{ margin: 0, backgroundColor: "#EFE9DF" }}>
