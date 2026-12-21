@@ -1,0 +1,27 @@
+{
+  "name": "Treino Yuri",
+  "short_name": "Treino Yuri",
+  "description": "Programa de treino de academia de 30 dias para Yuri.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFE9DF",
+  "theme_color": "#315C4C",
+  "categories": ["health", "fitness"],
+  "icons": [
+    {
+      "src": "./pwa-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-favicon.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
