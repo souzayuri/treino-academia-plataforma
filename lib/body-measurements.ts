@@ -3,14 +3,22 @@ export interface BodyMeasurement {
   waistCm: string;
   chestCm: string;
   hipsCm: string;
-  armCm: string;
-  thighCm: string;
+  armLeftCm: string;
+  armRightCm: string;
+  thighLeftCm: string;
+  thighRightCm: string;
   note: string;
   updatedAt: number;
+  /** Campos antigos mantidos apenas para migrar registros já salvos. */
+  armCm?: string;
+  thighCm?: string;
 }
 
 export interface MeasurementField {
-  key: keyof Pick<BodyMeasurement, "weightKg" | "waistCm" | "chestCm" | "hipsCm" | "armCm" | "thighCm">;
+  key: keyof Pick<
+    BodyMeasurement,
+    "weightKg" | "waistCm" | "chestCm" | "hipsCm" | "armLeftCm" | "armRightCm" | "thighLeftCm" | "thighRightCm"
+  >;
   label: string;
   shortLabel: string;
   unit: "kg" | "cm";
@@ -22,8 +30,10 @@ export const MEASUREMENT_FIELDS: MeasurementField[] = [
   { key: "waistCm", label: "Cintura", shortLabel: "Cint.", unit: "cm", icon: "tape-measure" },
   { key: "chestCm", label: "Peito", shortLabel: "Peito", unit: "cm", icon: "human-male" },
   { key: "hipsCm", label: "Quadril", shortLabel: "Quadril", unit: "cm", icon: "human-male" },
-  { key: "armCm", label: "Braço", shortLabel: "Braço", unit: "cm", icon: "arm-flex" },
-  { key: "thighCm", label: "Coxa", shortLabel: "Coxa", unit: "cm", icon: "human-male" },
+  { key: "armLeftCm", label: "Braço esquerdo", shortLabel: "Braço E", unit: "cm", icon: "arm-flex" },
+  { key: "armRightCm", label: "Braço direito", shortLabel: "Braço D", unit: "cm", icon: "arm-flex" },
+  { key: "thighLeftCm", label: "Perna esquerda", shortLabel: "Perna E", unit: "cm", icon: "human-male" },
+  { key: "thighRightCm", label: "Perna direita", shortLabel: "Perna D", unit: "cm", icon: "human-male" },
 ];
 
 export const MONTH_NAMES = [
@@ -47,8 +57,10 @@ export function emptyMeasurement(): BodyMeasurement {
     waistCm: "",
     chestCm: "",
     hipsCm: "",
-    armCm: "",
-    thighCm: "",
+    armLeftCm: "",
+    armRightCm: "",
+    thighLeftCm: "",
+    thighRightCm: "",
     note: "",
     updatedAt: 0,
   };

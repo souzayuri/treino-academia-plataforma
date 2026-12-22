@@ -5,6 +5,7 @@ import {
   deltaLabel,
   emptyMeasurement,
   hasMeasurement,
+  MEASUREMENT_FIELDS,
   measurementDelta,
   monthKey,
   monthLabel,
@@ -18,6 +19,10 @@ describe("medidas corporais mensais", () => {
     expect(monthLabel("2026-03")).toBe("Março 2026");
     expect(monthsOfYear(2026)).toHaveLength(12);
     expect(monthsOfYear(2026)[11]).toBe("2026-12");
+    expect(MEASUREMENT_FIELDS).toHaveLength(8);
+    expect(MEASUREMENT_FIELDS.map((field) => field.key)).toEqual(
+      expect.arrayContaining(["armLeftCm", "armRightCm", "thighLeftCm", "thighRightCm"]),
+    );
   });
 
   it("conta campos preenchidos em uma ficha", () => {

@@ -40,6 +40,7 @@ interface WorkoutContextValue {
   reopenDay: (day: number) => void;
   resetDay: (day: number) => void;
   setCursor: (day: number) => void;
+  resetDayTimer: (day: number) => void;
   getMeasurement: (month: string) => BodyMeasurement;
   saveMeasurement: (month: string, measurement: BodyMeasurement) => void;
   deleteMeasurement: (month: string) => void;
@@ -88,6 +89,23 @@ function ensureSets(days: DayMap, day: number, log: DayLog): DayLog {
   return { ...log, exercises };
 }
 
+function normalizeMeasurements(raw: Record<string, Partial<BodyMeasurement>> | undefined): Record<string, BodyMeasurement> {
+  return Object.fromEntries(
+    Object.entries(raw ?? {}).map(([month, value]) => {
+      const legacyArm = value.armCm ?? "";
+      const legacyThigh = value.thighCm ?? "";
+      return [month, {
+        ...emptyMeasurement(),
+        ...value,
+        armLeftCm: value.armLeftCm ?? legacyArm,
+        armRightCm: value.armRightCm ?? legacyArm,
+        thighLeftCm: value.thighLeftCm ?? legacyThigh,
+        thighRightCm: value.thighRightCm ?? legacyThigh,
+      }];
+    }),
+  );
+}
+
 export function WorkoutProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PersistedState>({
     startDate: todayIso(),
@@ -108,7 +126,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
             startDate: parsed.startDate ?? prev.startDate,
             cursor: parsed.cursor ?? prev.cursor,
             days: parsed.days ?? {},
-            measurements: parsed.measurements ?? {},
+            measurements: normalizeMeasurements(parsed.measurements as Record<string, Partial<BodyMeasurement>> | undefined),
           }));
         }
       } catch {
@@ -229,6 +247,13 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const resetDayTimer = useCallback((day: number) => {
+    setState((prev) => {
+      const log = ensureSets(prev.days, day, prev.days[day] ?? emptyDayLog());
+      return { ...prev, days: { ...prev.days, [day]: { ...log, startedAt: Date.now(), finishedAt: undefined } } };
+    });
+  }, []);
+
   const getMeasurement = useCallback(
     (month: string): BodyMeasurement => state.measurements[month] ?? emptyMeasurement(),
     [state.measurements],
@@ -271,6 +296,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
       reopenDay,
       resetDay,
       setCursor,
+      resetDayTimer,
       getMeasurement,
       saveMeasurement,
       deleteMeasurement,
@@ -293,6 +319,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
       reopenDay,
       resetDay,
       setCursor,
+      resetDayTimer,
       getMeasurement,
       saveMeasurement,
       deleteMeasurement,

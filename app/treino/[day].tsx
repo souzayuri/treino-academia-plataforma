@@ -29,6 +29,7 @@ export default function TreinoScreen() {
     setCardio,
     setNotes,
     finishDay,
+    resetDayTimer,
   } = useWorkout();
 
   useKeepAwake();
@@ -64,7 +65,9 @@ export default function TreinoScreen() {
   }, [session.kind]);
 
   const summary = useMemo(() => summarizeDay(session, log, now), [session, log, now]);
-  const elapsed = log.startedAt ? Math.floor((now - log.startedAt) / 1000) : 0;
+  const elapsed = log.startedAt
+    ? Math.max(0, Math.floor(((log.finishedAt ?? now) - log.startedAt) / 1000))
+    : 0;
   const mobility = session.kind === "mobility";
 
   const onToggle = (exerciseId: string, rest: number, index: number) => {
@@ -111,7 +114,7 @@ export default function TreinoScreen() {
           contentContainerStyle={{ padding: 20, paddingBottom: 150, gap: 14 }}
           keyboardShouldPersistTaps="handled"
         >
-          <Header day={day} label={session.weekdayLabel} elapsed={elapsed} onBack={() => router.back()} />
+          <Header day={day} label={session.weekdayLabel} elapsed={elapsed} onBack={() => router.back()} onResetTimer={() => resetDayTimer(day)} />
 
           <View style={{ gap: 6 }}>
             <Txt w="extrabold" className="text-[28px] text-foreground leading-tight">
@@ -256,10 +259,11 @@ interface HeaderProps {
   label: string;
   elapsed: number;
   onBack: () => void;
+  onResetTimer?: () => void;
   showClock?: boolean;
 }
 
-function Header({ day, label, elapsed, onBack, showClock = true }: HeaderProps) {
+function Header({ day, label, elapsed, onBack, onResetTimer, showClock = true }: HeaderProps) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
       <Press
@@ -277,13 +281,23 @@ function Header({ day, label, elapsed, onBack, showClock = true }: HeaderProps) 
         </Txt>
       </View>
       {showClock ? (
-        <View style={{ alignItems: "flex-end" }}>
-          <Txt w="extrabold" className="text-xl text-accent" tabular>
-            {formatClock(elapsed)}
-          </Txt>
-          <Txt className="text-[10px] text-muted uppercase" style={{ letterSpacing: 1 }}>
-            tempo
-          </Txt>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View style={{ alignItems: "flex-end" }}>
+            <Txt w="extrabold" className="text-xl text-accent" tabular>
+              {formatClock(elapsed)}
+            </Txt>
+            <Txt className="text-[10px] text-muted uppercase" style={{ letterSpacing: 1 }}>
+              tempo
+            </Txt>
+          </View>
+          <Press
+            onPress={onResetTimer}
+            haptic={false}
+            accessibilityLabel="Reiniciar tempo do treino"
+            style={{ width: 38, height: 38, borderRadius: 13, backgroundColor: "#E3DACB", alignItems: "center", justifyContent: "center" }}
+          >
+            <MaterialCommunityIcons name="timer-refresh-outline" size={19} color="#315C4C" />
+          </Press>
         </View>
       ) : null}
     </View>
